@@ -1,11 +1,6 @@
-/**
- * Physics Lab – Controller Pagina Principală
- */
 (function (global) {
   'use strict';
-
   const PhysicsLab = (global.PhysicsLab = global.PhysicsLab || {});
-
   function renderHome(container) {
     container.innerHTML = [
       '<section class="hero page-enter">',
@@ -45,12 +40,10 @@
       '    </div>',
       '  </div>',
       '</section>',
-
       '<section aria-labelledby="experiments-heading">',
       '  <div class="eyebrow">Module Interactive</div>',
       '  <h2 class="section-heading" id="experiments-heading">Alege un Experiment</h2>',
       '  <div class="experiments-grid">',
-
       '    <article class="exp-card">',
       '      <div class="exp-preview-wrap">',
       '        <canvas id="home-pe-preview" class="exp-preview-canvas" aria-label="Previzualizare animată pentru energia potențială gravitațională"></canvas>',
@@ -76,7 +69,6 @@
       '        </div>',
       '      </div>',
       '    </article>',
-
       '    <article class="exp-card">',
       '      <div class="exp-preview-wrap">',
       '        <canvas id="home-wave-preview" class="exp-preview-canvas" aria-label="Previzualizare animată pentru interferența undelor staționare"></canvas>',
@@ -102,10 +94,8 @@
       '        </div>',
       '      </div>',
       '    </article>',
-
       '  </div>',
       '</section>',
-
       '<section class="panel" aria-labelledby="purpose-heading">',
       '  <div class="panel-header">',
       '    <h2 class="panel-title" id="purpose-heading">Scopul proiectului Physics Lab</h2>',
@@ -137,16 +127,13 @@
       '  </div>',
       '</section>'
     ].join('\n');
-
     const peCanvas = container.querySelector('#home-pe-preview');
     const waveCanvas = container.querySelector('#home-wave-preview');
     const stopPreviews = PhysicsLab.HomePreviews.start(peCanvas, waveCanvas);
-
     return function cleanup() {
       stopPreviews();
     };
   }
-
   PhysicsLab.Pages = PhysicsLab.Pages || {};
   PhysicsLab.Pages.home = renderHome;
 })(window);

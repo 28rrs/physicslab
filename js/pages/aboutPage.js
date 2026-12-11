@@ -1,15 +1,9 @@
-/**
- * Physics Lab – Controller Pagina Despre / Contact
- */
 (function (global) {
   'use strict';
-
   const PhysicsLab = (global.PhysicsLab = global.PhysicsLab || {});
-
   const GITHUB_URL = 'https://github.com/28rrs';
   const INSTAGRAM_URL = 'https://www.instagram.com/rrsdamian_/';
   const DISCORD_USERNAME = '28rrs';
-
   function renderAboutPage(container) {
     container.innerHTML = [
       '<section class="page-enter">',
@@ -23,7 +17,6 @@
       '      </p>',
       '    </div>',
       '  </div>',
-
       '  <div class="about-grid">',
       '    <div style="display:flex;flex-direction:column;gap:20px;">',
       '      <div class="panel">',
@@ -84,18 +77,14 @@
       '          <p style="margin:0;color:var(--text-secondary);font-size:14px;">',
       '            Acest proiect a fost realizat <strong>cu ajutorul inteligenței artificiale</strong> și a avut două',
       '            surse principale de inspirație: simulările clasice create de <strong>Walter Fendt</strong> și,',
-      '            bineînțeles, <strong>orele de fizică din liceu ale autorului</strong> — locul unde am învățat că,',
-      '            dacă uiți de gravitație, până și moralul la un test poate coborî spre nivelul de referință cu',
-      '            <span class="mono">9.81 m/s²</span> (dar măcar rămânem cu energie potențială maximă pentru ora următoare!).',
+      '            bineînțeles, <strong>orele de fizică din liceu ale autorului</strong>.',
       '          </p>',
       '          <div class="science-callout">',
-      '            <strong>Ce urmează?</strong> Acesta este doar începutul — <strong>vor urma și mai multe proiecte',
-      '            interactive de acest gen</strong>, cu noi experimente și simulări din fizică!',
+      '            <strong>Ce urmează?</strong> Acesta este doar începutul — <strong>vor urma multe alte grafice de la Walter Fendt!',
       '          </div>',
       '        </div>',
       '      </div>',
       '    </div>',
-
       '    <div style="display:flex;flex-direction:column;gap:20px;">',
       '      <div class="panel">',
       '        <div class="panel-header">',
@@ -114,7 +103,6 @@
       '            </p>',
       '            <a href="#/potential-energy" class="btn btn-ghost btn-sm">Deschide Experimentul 01 →</a>',
       '          </div>',
-
       '          <div class="readout-cell" style="padding:14px;">',
       '            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">',
       '              <strong style="font-size:14.5px;">02 · Simulare Unde Staționare</strong>',
@@ -129,7 +117,6 @@
       '          </div>',
       '        </div>',
       '      </div>',
-
       '      <div class="panel">',
       '        <div class="panel-header">',
       '          <h2 class="panel-title">Tehnologii Utilizate</h2>',
@@ -149,7 +136,6 @@
       '  </div>',
       '</section>'
     ].join('\n');
-
     const discordLink = container.querySelector('#about-discord-link');
     discordLink.addEventListener('click', function () {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -157,10 +143,8 @@
       }
       PhysicsLab.showToast('Username Discord „' + DISCORD_USERNAME + '” copiat! Se deschide Discord…');
     });
-
     return null;
   }
-
   PhysicsLab.Pages = PhysicsLab.Pages || {};
   PhysicsLab.Pages.about = renderAboutPage;
 })(window);

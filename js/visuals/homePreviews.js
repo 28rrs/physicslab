@@ -1,6 +1,3 @@
-/**
- * Animated Canvas Previews for the Homepage Experiment Cards
- */
 (function (global) {
   'use strict';
 
@@ -34,10 +31,7 @@
     }
     ctx.stroke();
   }
-
-  /**
-   * Starts both homepage card preview animations and returns a cleanup function.
-   */
+  
   function startHomePreviews(peCanvas, waveCanvas) {
     let rafId = null;
     const startTime = performance.now();
@@ -75,13 +69,11 @@
     const groundY = h - 34;
     const minBlockY = 44;
     const maxBlockY = groundY - 50;
-    // Smooth sinusoidal elevation cycle to illustrate height -> energy relationship
     const phase = 0.5 + 0.5 * Math.sin(t * 1.15);
     const blockY = maxBlockY - phase * (maxBlockY - minBlockY);
     const blockSize = 36;
     const centerX = w * 0.44;
 
-    // Ground datum platform
     ctx.fillStyle = '#0f1b30';
     ctx.fillRect(0, groundY, w, h - groundY);
     ctx.strokeStyle = '#334155';
@@ -91,7 +83,6 @@
     ctx.lineTo(w, groundY);
     ctx.stroke();
 
-    // Subtle ground hatch
     ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -101,7 +92,6 @@
     }
     ctx.stroke();
 
-    // Dashed projection to height measurement line
     const dimX = centerX - 78;
     const blockBottom = blockY + blockSize / 2;
     ctx.save();
@@ -113,7 +103,6 @@
     ctx.stroke();
     ctx.restore();
 
-    // Height measurement line
     ctx.strokeStyle = '#22d3ee';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
@@ -130,7 +119,6 @@
     ctx.textAlign = 'right';
     ctx.fillText('h', dimX - 9, (blockBottom + groundY) / 2 + 4);
 
-    // Mass block
     const bx = centerX - blockSize / 2;
     const by = blockY - blockSize / 2;
     ctx.fillStyle = '#172847';
@@ -146,7 +134,6 @@
     ctx.textAlign = 'center';
     ctx.fillText('m', centerX, blockY + 4);
 
-    // Gravity downward vector
     const arrowStartY = blockBottom + 6;
     const arrowEndY = Math.min(groundY - 6, arrowStartY + 28);
     if (arrowEndY > arrowStartY + 10) {
@@ -170,7 +157,6 @@
       ctx.fillText('g', centerX + 9, arrowEndY - 2);
     }
 
-    // Mini Energy bar gauge on the right
     const barX = w - 64;
     const barTop = 34;
     const barH = groundY - barTop - 10;
@@ -208,10 +194,9 @@
     const spanW = w - padX * 2;
     const midY = h * 0.52;
     const amp = h * 0.25;
-    const n = 3; // 3rd harmonic preview
+    const n = 3; 
     const omega = 3.2;
 
-    // Equilibrium line
     ctx.save();
     ctx.setLineDash([5, 5]);
     ctx.strokeStyle = 'rgba(148, 163, 184, 0.3)';
@@ -222,7 +207,6 @@
     ctx.stroke();
     ctx.restore();
 
-    // Envelope
     ctx.save();
     ctx.setLineDash([3, 4]);
     ctx.strokeStyle = 'rgba(34, 211, 238, 0.22)';
@@ -240,7 +224,6 @@
     }
     ctx.restore();
 
-    // Traveling component waves (subtle)
     ctx.strokeStyle = 'rgba(59, 130, 246, 0.42)';
     ctx.lineWidth = 1.2;
     ctx.beginPath();
@@ -264,7 +247,6 @@
     }
     ctx.stroke();
 
-    // Resultant standing wave
     ctx.strokeStyle = '#22d3ee';
     ctx.lineWidth = 2.6;
     ctx.beginPath();
@@ -277,7 +259,6 @@
     }
     ctx.stroke();
 
-    // Nodes
     for (let m = 0; m <= n; m++) {
       const nx = padX + (m / n) * spanW;
       ctx.fillStyle = '#070b14';
@@ -289,7 +270,6 @@
       ctx.stroke();
     }
 
-    // Antinodes
     for (let m = 0; m < n; m++) {
       const ax = padX + ((m + 0.5) / n) * spanW;
       const ay = midY - amp * Math.sin((m + 0.5) * Math.PI) * Math.cos(omega * t);

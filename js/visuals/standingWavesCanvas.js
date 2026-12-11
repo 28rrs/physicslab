@@ -1,15 +1,3 @@
-/**
- * Physics Lab – Experiment 2 Visualization: Standing Waves Canvas Renderer
- *
- * Renders:
- *   - Scientific wave-bench grid with meter scale (0 -> L)
- *   - Equilibrium line (y = 0)
- *   - Boundary fixtures (Fixed clamp vs Free frictionless ring on vertical pole)
- *   - Incident wave, Reflected wave, Resultant standing wave, and Spatial envelope
- *   - Node (zero displacement) and Antinode (maximum displacement) markers
- *   - Optional discrete string beads illustrating purely transverse oscillation
- *   - Interactive hover crosshair inspector
- */
 (function (global) {
   'use strict';
 
@@ -91,7 +79,6 @@
     const plotH = h - padT - padB;
     const midY = padT + plotH / 2;
 
-    // Max displacement axis ceiling (1.0 m scale or dynamic >= maxStandingAmplitude * 1.18)
     const yMax = Math.max(0.5, metrics.maxStandingAmplitude * 1.22);
     const pxPerMeterY = (plotH / 2) / yMax;
 
@@ -103,7 +90,6 @@
       return midY - yMeters * pxPerMeterY;
     }
 
-    // 1. Background Grid
     ctx.strokeStyle = 'rgba(148, 163, 184, 0.07)';
     ctx.lineWidth = 1;
     const yTicks = [-yMax * 0.75, -yMax * 0.375, 0, yMax * 0.375, yMax * 0.75];
@@ -131,14 +117,12 @@
       ctx.fillText(xm.toFixed(2) + ' m', px, padT + plotH + 18);
     }
 
-    // Y-axis displacement labels
     ctx.fillStyle = '#64748b';
     ctx.textAlign = 'right';
     ctx.fillText('+' + metrics.maxStandingAmplitude.toFixed(2) + 'm', padL - 8, yToPx(metrics.maxStandingAmplitude) + 4);
     ctx.fillText('0', padL - 8, midY + 4);
     ctx.fillText('-' + metrics.maxStandingAmplitude.toFixed(2) + 'm', padL - 8, yToPx(-metrics.maxStandingAmplitude) + 4);
 
-    // 2. Equilibrium Dashed Axis (y = 0)
     ctx.save();
     ctx.setLineDash([6, 5]);
     ctx.strokeStyle = 'rgba(148, 163, 184, 0.38)';
@@ -152,7 +136,6 @@
     const samples = 280;
     const evalFn = PhysicsLab.StandingWaves.evaluateAt;
 
-    // 3. Spatial Envelope (+/- max envelope)
     if (state.showEnvelope) {
       ctx.save();
       ctx.beginPath();
@@ -191,7 +174,6 @@
       ctx.restore();
     }
 
-    // 4. Incident Wave (propagating right ->)
     if (state.showIncident) {
       ctx.strokeStyle = '#3b82f6';
       ctx.lineWidth = 1.75;
@@ -213,7 +195,6 @@
       ctx.stroke();
     }
 
-    // 5. Reflected Wave (propagating left <-)
     if (state.showReflected) {
       ctx.strokeStyle = '#f59e0b';
       ctx.lineWidth = 1.75;
@@ -235,7 +216,6 @@
       ctx.stroke();
     }
 
-    // 6. Resultant Standing Wave
     if (state.showResultant) {
       ctx.save();
       ctx.shadowColor = 'rgba(34, 211, 238, 0.38)';
@@ -255,7 +235,6 @@
       ctx.restore();
     }
 
-    // 7. Discrete String Particles (transverse motion beads)
     if (state.showParticles) {
       const beadCount = 32;
       for (let i = 0; i <= beadCount; i++) {
@@ -270,9 +249,7 @@
       }
     }
 
-    // 8. Nodes & Antinodes Markers
     if (state.showNodesAntinodes) {
-      // Antinodes (amber vertical range ticks + label on first)
       metrics.antinodes.forEach(function (ax, idx) {
         const px = xToPx(ax);
         const topPx = yToPx(metrics.maxStandingAmplitude);
@@ -303,7 +280,6 @@
         }
       });
 
-      // Nodes (emerald anchored rings on y = 0)
       metrics.nodes.forEach(function (nx, idx) {
         const px = xToPx(nx);
         ctx.fillStyle = '#070b14';
@@ -323,8 +299,6 @@
       });
     }
 
-    // 9. Boundary Fixtures at x = 0 and x = L
-    // Left end (x = 0)
     const leftVal = evalFn(metrics, state, 0, simTime);
     const leftY = state.mode === 'harmonics' ? midY : yToPx(leftVal.yTotal);
     ctx.fillStyle = '#1e293b';
@@ -334,7 +308,6 @@
       ctx.fillRect(padL - 10, midY - 14, 10, 28);
       ctx.strokeRect(padL - 10, midY - 14, 10, 28);
     } else {
-      // Oscillator source indicator at x = 0
       ctx.strokeStyle = '#38bdf8';
       ctx.beginPath();
       ctx.moveTo(padL - 6, padT + 20);
@@ -346,11 +319,9 @@
       ctx.fill();
     }
 
-    // Right end (x = L)
     const rightX = padL + plotW;
     const isFixedEnd = state.mode === 'harmonics' || state.boundary === 'fixed';
     if (isFixedEnd) {
-      // Rigid clamp wall
       ctx.fillStyle = '#1e293b';
       ctx.strokeStyle = '#94a3b8';
       ctx.lineWidth = 1.5;
@@ -361,7 +332,6 @@
       ctx.textAlign = 'left';
       ctx.fillText('Fix', rightX + 4, midY - 28);
     } else {
-      // Free end: vertical frictionless rod with sliding ring
       const rightVal = evalFn(metrics, state, metrics.L, simTime);
       const ringY = yToPx(rightVal.yTotal);
       ctx.strokeStyle = '#64748b';
@@ -384,8 +354,6 @@
       ctx.textAlign = 'left';
       ctx.fillText('Liber', rightX - 4, padT + 4);
     }
-
-    // 10. Top HUD: Time & Wavelength Indicator
     ctx.fillStyle = '#94a3b8';
     ctx.font = '500 11px "JetBrains Mono", monospace';
     ctx.textAlign = 'left';
@@ -395,7 +363,6 @@
       20
     );
 
-    // 11. Hover Crosshair Inspector
     if (this.hoverRatio !== null) {
       const hxMeters = this.hoverRatio * metrics.L;
       const hxPx = xToPx(hxMeters);

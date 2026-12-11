@@ -1,10 +1,3 @@
-/**
- * Physics Lab – Experiment 1 Visualizations
- * 1. PotentialEnergyScene: Interactive 2D scientific canvas with draggable mass,
- *    dynamic height ruler, downward gravity vector, and live energy gauge.
- * 2. PotentialEnergyChart: Interactive linear relationship chart (Ep vs h, Ep vs m)
- *    with current operating point marker and hover inspection tooltip.
- */
 (function (global) {
   'use strict';
 
@@ -28,18 +21,12 @@
     return { ctx: ctx, w: w, h: h };
   }
 
-  /**
-   * Choose a clean axis ceiling for height so small and large heights both read cleanly.
-   */
   function chooseHeightAxisMax(currentHeight) {
     if (currentHeight <= 20) return 25;
     if (currentHeight <= 45) return 50;
     return 100;
   }
 
-  /**
-   * Interactive 2D Gravitational Potential Energy Canvas Scene.
-   */
   function PotentialEnergyScene(canvas, options) {
     this.canvas = canvas;
     this.onHeightChange = options && options.onHeightChange ? options.onHeightChange : function () {};
@@ -155,7 +142,6 @@
 
     ctx.clearRect(0, 0, w, h);
 
-    // Background engineering grid
     ctx.strokeStyle = 'rgba(148, 163, 184, 0.06)';
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -174,7 +160,6 @@
     const axisMaxH = chooseHeightAxisMax(this.state.height);
     const pxPerMeter = (groundY - topY) / axisMaxH;
 
-    // Visual block sizing scaled perceptually with mass (0.1 kg -> 34px, 500 kg -> 84px)
     const massRatio = Math.log10(1 + this.state.mass) / Math.log10(1 + 500);
     const blockSize = Math.round(34 + massRatio * 50);
 
@@ -190,8 +175,7 @@
       centerX: centerX,
       blockRect: { x: blockX, y: blockTopY, w: blockSize, h: blockSize }
     };
-
-    // 1. Elevation ruler on the left
+    
     const rulerX = Math.max(58, Math.round(w * 0.14));
     ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
     ctx.lineWidth = 1.25;
@@ -216,7 +200,6 @@
       ctx.fillText(val.toFixed(0) + ' m', rulerX - 10, ty + 4);
     }
 
-    // 2. Ground Reference Platform (h = 0 m)
     ctx.fillStyle = '#0c1526';
     ctx.fillRect(0, groundY, w, h - groundY);
 
@@ -227,7 +210,6 @@
     ctx.lineTo(w, groundY);
     ctx.stroke();
 
-    // Ground engineering hatch
     ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -242,7 +224,6 @@
     ctx.textAlign = 'left';
     ctx.fillText('Nivel de referință  h = 0.0 m  (Ep = 0 J)', rulerX + 12, groundY + 32);
 
-    // 3. Height projection & measurement line
     const dimX = Math.max(rulerX + 46, centerX - blockSize / 2 - 54);
 
     if (this.state.height > 0.05) {
@@ -256,20 +237,17 @@
       ctx.stroke();
       ctx.restore();
 
-      // Vertical measurement line
       ctx.strokeStyle = '#22d3ee';
       ctx.lineWidth = 1.8;
       ctx.beginPath();
       ctx.moveTo(dimX, blockBottomY);
       ctx.lineTo(dimX, groundY);
-      // End caps
       ctx.moveTo(dimX - 6, blockBottomY);
       ctx.lineTo(dimX + 6, blockBottomY);
       ctx.moveTo(dimX - 6, groundY);
       ctx.lineTo(dimX + 6, groundY);
       ctx.stroke();
-
-      // Height badge
+      
       const hLabel = 'h = ' + this.state.height.toFixed(1) + ' m';
       const labelY = Math.min(groundY - 14, Math.max(topY + 14, (blockBottomY + groundY) / 2));
       ctx.font = '600 11.5px "JetBrains Mono", monospace';
@@ -287,7 +265,6 @@
       ctx.fillText(hLabel, dimX - tw / 2 - 10, labelY + 4);
     }
 
-    // 4. Mass Object (with subtle glow when hovered/dragged)
     ctx.save();
     if (this.hoverBlock || this.dragging) {
       ctx.shadowColor = 'rgba(34, 211, 238, 0.35)';
@@ -305,14 +282,11 @@
     ctx.stroke();
     ctx.restore();
 
-    // Inner weight core lines for engineering aesthetic
     ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.roundRect(blockX + 5, blockTopY + 5, blockSize - 10, blockSize - 10, 4);
     ctx.stroke();
-
-    // Mass label inside or above block
     ctx.fillStyle = '#f1f5f9';
     ctx.font = '600 11.5px "JetBrains Mono", monospace';
     ctx.textAlign = 'center';
@@ -324,20 +298,18 @@
       ctx.fillText('m = ' + this.state.mass.toFixed(1) + ' kg', centerX, blockTopY - 10);
     }
 
-    // Drag hint badge above block
     if (blockSize >= 46) {
       ctx.fillStyle = '#94a3b8';
       ctx.font = '500 10.5px "JetBrains Mono", monospace';
       ctx.fillText('m = ' + this.state.mass.toFixed(1) + ' kg', centerX, blockTopY - 9);
     }
 
-    // 5. Downward Gravity Vector Arrow (g & Fg)
     if (this.state.gravity > 0.01) {
       const gNorm = Math.min(1, this.state.gravity / 25);
       const maxVecLen = Math.max(24, Math.min(82, groundY - blockBottomY - 12));
       const vecLen = blockBottomY < groundY - 18
         ? Math.min(maxVecLen, 24 + gNorm * 58)
-        : 44; // if sitting near/on ground, draw arrow beside the block
+        : 44;
 
       const arrowX = blockBottomY < groundY - 20 ? centerX : centerX + blockSize / 2 + 28;
       const startY = blockBottomY < groundY - 20 ? blockBottomY + 4 : Math.max(topY + 10, blockTopY);
@@ -351,7 +323,6 @@
       ctx.lineTo(arrowX, endY - 7);
       ctx.stroke();
 
-      // Arrowhead
       ctx.beginPath();
       ctx.moveTo(arrowX, endY);
       ctx.lineTo(arrowX - 5.5, endY - 9);
@@ -372,13 +343,11 @@
       ctx.fillText('g = 0.00 m/s² (microgravitație)', centerX + blockSize / 2 + 14, blockTopY + blockSize / 2 + 4);
     }
 
-    // 6. Right-hand Energy Gauge & Readout Overlay
     const gaugeW = 24;
     const gaugeX = w - 68;
     const gaugeTop = 52;
     const gaugeH = groundY - gaugeTop - 16;
 
-    // Max theoretical energy at max default bounds for gauge reference (or dynamic scale)
     const maxScaleE = Math.max(5000, this.state.mass * Math.max(this.state.gravity, 9.81) * axisMaxH);
     const fillRatio = Math.min(1, this.state.potentialEnergy / maxScaleE);
 
@@ -406,7 +375,6 @@
     ctx.textAlign = 'center';
     ctx.fillText('Ep', gaugeX + gaugeW / 2, gaugeTop - 10);
 
-    // Top-right HUD Pill
     const hudText = 'Ep = ' + PhysicsLab.PotentialEnergy.formatEnergy(this.state.potentialEnergy).compact;
     ctx.font = '600 12px "JetBrains Mono", monospace';
     const hudW = ctx.measureText(hudText).width + 20;
@@ -422,12 +390,9 @@
     ctx.fillText(hudText, w - hudW / 2 - 16, 31);
   };
 
-  /**
-   * Interactive Linear Relationship Chart for Ep vs Height or Ep vs Mass.
-   */
   function PotentialEnergyChart(canvas, config) {
     this.canvas = canvas;
-    this.mode = config.mode; // 'height' or 'mass'
+    this.mode = config.mode; 
     this.state = null;
     this.hoverRatio = null;
 
@@ -493,7 +458,6 @@
       : this.state.gravity * this.state.height;
     const maxY = Math.max(10, slope * maxX);
 
-    // Grid & Y ticks
     ctx.font = '500 10.5px "JetBrains Mono", monospace';
     for (let i = 0; i <= 4; i++) {
       const frac = i / 4;
@@ -513,7 +477,6 @@
       ctx.fillText(label, padL - 8, py + 3.5);
     }
 
-    // X ticks
     for (let i = 0; i <= 5; i++) {
       const frac = i / 5;
       const px = padL + frac * plotW;
@@ -530,7 +493,6 @@
       ctx.fillText(valX.toFixed(0), px, padT + plotH + 16);
     }
 
-    // Axis titles
     ctx.fillStyle = '#94a3b8';
     ctx.font = '500 11px "Inter", sans-serif';
     ctx.textAlign = 'center';
@@ -542,7 +504,6 @@
     ctx.fillText('Ep (J)', 0, 0);
     ctx.restore();
 
-    // Linear curve area fill
     const endX = padL + plotW;
     const endY = padT + plotH - ((slope * maxX) / maxY) * plotH;
     const startY = padT + plotH;
@@ -559,7 +520,6 @@
     ctx.closePath();
     ctx.fill();
 
-    // Linear curve line
     ctx.strokeStyle = isHeight ? '#22d3ee' : '#3b82f6';
     ctx.lineWidth = 2.2;
     ctx.beginPath();
@@ -567,7 +527,6 @@
     ctx.lineTo(endX, endY);
     ctx.stroke();
 
-    // Current Operating Point
     const curX = padL + (currentX / maxX) * plotW;
     const curY = padT + plotH - (this.state.potentialEnergy / maxY) * plotH;
 
@@ -591,7 +550,6 @@
     ctx.fill();
     ctx.stroke();
 
-    // Hover crosshair + tooltip
     if (this.hoverRatio !== null) {
       const hxVal = this.hoverRatio * maxX;
       const hyVal = slope * hxVal;

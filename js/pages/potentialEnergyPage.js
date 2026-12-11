@@ -1,18 +1,10 @@
-/**
- * Physics Lab – Controller Experiment 1
- * Energia Potențială Gravitațională (Ep = m * g * h)
- */
 (function (global) {
   'use strict';
-
   const PhysicsLab = (global.PhysicsLab = global.PhysicsLab || {});
-
-  // Păstrează scenariile salvate în sesiunea curentă la navigarea între pagini
   const sessionScenarios = [
     { label: 'Referință (Pământ)', mass: 10, gravity: 9.81, height: 15 },
     { label: 'Elevație lunară', mass: 10, gravity: 1.62, height: 15 }
   ];
-
   function renderPotentialEnergyPage(container) {
     const PE = PhysicsLab.PotentialEnergy;
     const LIMITS = PE.LIMITS;
@@ -23,7 +15,6 @@
       height: LIMITS.height.default,
       showAssignmentFormula: false
     };
-
     container.innerHTML = [
       '<section class="page-enter">',
       '  <div class="exp-header">',
@@ -37,7 +28,6 @@
       '    </div>',
       '    <div class="formula-pill" id="pe-formula-pill">Eₚ = m × g × h</div>',
       '  </div>',
-
       '  <div class="lab-grid">',
       '    <!-- Coloana stângă: Controale și Calcule live -->',
       '    <aside class="lab-sidebar">',
@@ -59,7 +49,6 @@
       '            <input type="range" id="pe-mass-range" class="range-slider" min="' + LIMITS.mass.min + '" max="' + LIMITS.mass.max + '" step="' + LIMITS.mass.step + '" value="' + state.mass + '" aria-label="Masa în kilograme" />',
       '            <div class="range-bounds"><span>0.1 kg</span><span>250 kg</span><span>500 kg</span></div>',
       '          </div>',
-
       '          <!-- Gravitația -->',
       '          <div class="control-group">',
       '            <div class="control-top">',
@@ -73,7 +62,6 @@
       '            <div class="range-bounds"><span>0 m/s²</span><span>15 m/s²</span><span>30 m/s²</span></div>',
       '            <div class="preset-row" id="pe-gravity-presets" aria-label="Presetări gravitație planetară"></div>',
       '          </div>',
-
       '          <!-- Înălțimea -->',
       '          <div class="control-group">',
       '            <div class="control-top">',
@@ -88,7 +76,6 @@
       '          </div>',
       '        </div>',
       '      </div>',
-
       '      <!-- Panou Calcul Energie în Timp Real -->',
       '      <div class="panel">',
       '        <div class="panel-header">',
@@ -102,7 +89,6 @@
       '            <div class="readout-sub" id="pe-result-sub">1.472 kJ · 1.47 × 10³ J</div>',
       '            <div class="readout-sub" id="pe-substitution" style="color:var(--accent-cyan);margin-top:8px;">Eₚ = 10.0 kg × 9.81 m/s² × 15.0 m</div>',
       '          </div>',
-
       '          <div class="readout-grid">',
       '            <div class="readout-cell">',
       '              <div class="readout-cell-label">Masa (m)</div>',
@@ -117,7 +103,6 @@
       '              <div class="readout-cell-val" id="pe-val-h">15.0 m</div>',
       '            </div>',
       '          </div>',
-
       '          <div class="readout-grid readout-grid-2">',
       '            <div class="readout-cell">',
       '              <div class="readout-cell-label">Greutatea (Fg = m·g)</div>',
@@ -128,7 +113,6 @@
       '              <div class="readout-cell-val" id="pe-val-v">17.16 m/s</div>',
       '            </div>',
       '          </div>',
-
       '          <div class="science-callout">',
       '            <strong>Notă științifică:</strong> Deși în unele enunțuri școlare formula apare scrisă ca',
       '            <span class="mono">F = mgh</span>, din punct de vedere fizic produsul <span class="mono">m·g·h</span>',
@@ -139,7 +123,6 @@
       '        </div>',
       '      </div>',
       '    </aside>',
-
       '    <!-- Zona principală: Vizualizare, Grafice, Comparații, Teorie -->',
       '    <div class="lab-main">',
       '      <div class="panel">',
@@ -157,7 +140,6 @@
       '          </div>',
       '        </div>',
       '      </div>',
-
       '      <!-- Grafice -->',
       '      <div class="charts-row">',
       '        <div class="panel">',
@@ -243,8 +225,6 @@
       '  </div>',
       '</section>'
     ].join('\n');
-
-    // Referințe DOM
     const massRange = container.querySelector('#pe-mass-range');
     const massNum = container.querySelector('#pe-mass-num');
     const gravRange = container.querySelector('#pe-gravity-range');
@@ -268,8 +248,6 @@
     const saveScenarioBtn = container.querySelector('#pe-save-scenario');
     const clearScenariosBtn = container.querySelector('#pe-clear-scenarios');
     const scenariosBody = container.querySelector('#pe-scenarios-body');
-
-    // Presetări gravitație
     PE.GRAVITY_PRESETS.forEach(function (preset) {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -282,8 +260,6 @@
       });
       presetsWrap.appendChild(btn);
     });
-
-    // Vizualizări Canvas
     const scene = new PhysicsLab.PotentialEnergyVisuals.Scene(
       container.querySelector('#pe-scene-canvas'),
       {

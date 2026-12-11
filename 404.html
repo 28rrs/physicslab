@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redirecționare – Physics Lab</title>
+  <script>
+    // Păstrează subcalea pe GitHub Pages și redirecționează către ruta hash din index.html
+    (function () {
+      var loc = window.location;
+      var segments = loc.pathname.split('/').filter(Boolean);
+      var last = segments[segments.length - 1] || '';
+      var routeMap = {
+        'potential-energy': '#/potential-energy',
+        'standing-waves': '#/standing-waves',
+        'about': '#/about'
+      };
+      var hash = routeMap[last] || '#/';
+      var basePath = loc.pathname.replace(/[^/]*$/, '');
+      if (routeMap[last]) {
+        basePath = '/' + segments.slice(0, -1).join('/') + (segments.length > 1 ? '/' : '');
+      }
+      loc.replace(loc.origin + basePath + 'index.html' + hash);
+    })();
+  </script>
+</head>
+<body style="background:#080d18;color:#e2e8f0;font-family:system-ui,sans-serif;padding:2rem;">
+  <p>Se redirecționează către <a href="./index.html" style="color:#22d3ee;">Physics Lab</a>…</p>
+</body>
+</html>

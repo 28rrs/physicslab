@@ -1,7 +1,3 @@
-/**
- * Physics Lab – Controller Experiment 2
- * Unde Staționare – Simulare Interactivă a Undelor și Reflexiei
- */
 (function (global) {
   'use strict';
 
@@ -12,9 +8,9 @@
     const LIMITS = SW.LIMITS;
 
     const state = {
-      mode: 'harmonics',      // 'harmonics' | 'reflection'
-      boundary: 'fixed',      // 'fixed' | 'free' (folosit în modul reflexie)
-      lockVar: 'v',           // 'v' | 'lambda' | 'f' (folosit în modul reflexie)
+      mode: 'harmonics', 
+      boundary: 'fixed',  
+      lockVar: 'v',     
       stringLength: LIMITS.stringLength.default,
       harmonic: LIMITS.harmonic.default,
       waveSpeed: LIMITS.waveSpeed.default,
